@@ -1,10 +1,10 @@
-Welcome to the pawSpot wiki!
+Welcome to the Eaterverse wiki!
 
 # API Documentation
 
 ## Database Schema Design
 
-![database design](https://github.com/lainey1/pawSpot/blob/main/images/dbSchema.png)
+TODO: Add DB image
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
@@ -67,10 +67,10 @@ Returns the information about the current user that is logged in.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
-        "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "firstName": "River",
+        "lastName": "Tam",
+        "email": "River.Tam@firefly.com",
+        "username": "RiverTam"
       }
     }
     ```
@@ -104,7 +104,7 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
+      "credential": "River.Tam@firefly.com",
       "password": "secret password"
     }
     ```
@@ -120,10 +120,10 @@ information.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
-        "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "firstName": "River",
+        "lastName": "Tam",
+        "email": "River.Tam@firefly.com",
+        "username": "RiverTam"
       }
     }
     ```
@@ -174,10 +174,10 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
-      "email": "john.smith@gmail.com",
-      "username": "JohnSmith",
+      "firstName": "River",
+      "lastName": "Tam",
+      "email": "River.Tam@firefly.com",
+      "username": "RiverTam",
       "password": "secret password"
     }
     ```
@@ -193,10 +193,10 @@ user's information.
     {
       "user": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith",
-        "email": "john.smith@gmail.com",
-        "username": "JohnSmith"
+        "firstName": "River",
+        "lastName": "Tam",
+        "email": "River.Tam@firefly.com",
+        "username": "RiverTam"
       }
     }
     ```
@@ -237,17 +237,17 @@ user's information.
     }
     ```
 
-## SPOTS
+## RESTAURANTS
 
 ### Get all Spots
 
-Returns all the spots.
+Returns all the restaurants.
 
 - Require Authentication: false
 - Request
 
   - Method: GET
-  - Route path: /api/spots
+  - Route path: /api/restaurants
   - Body: none
 
 - Successful Response
@@ -267,13 +267,11 @@ Returns all the spots.
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
           "name": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
@@ -283,13 +281,13 @@ Returns all the spots.
 
 ### Get all Spots owned by the Current User
 
-Returns all the spots owned (created) by the current user.
+Returns all the restaurants owned (created) by the current user.
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - Route path: /api/spots/current
+  - Route path: /api/restaurants/current
   - Body: none
 
 - Successful Response
@@ -309,13 +307,11 @@ Returns all the spots owned (created) by the current user.
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
           "name": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
@@ -325,13 +321,13 @@ Returns all the spots owned (created) by the current user.
 
 ### Get details of a Spot from an id
 
-Returns the details of a spot specified by its id.
+Returns the details of a restaurant specified by its id.
 
 - Require Authentication: false
 - Request
 
   - Method: GET
-  - Route path: /api/spots/:spotId
+  - Route path: /api/restaurants/:restaurantId
   - Body: none
 
 - Successful Response
@@ -349,13 +345,11 @@ Returns the details of a spot specified by its id.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-19 20:39:36",
       "numReviews": 5,
       "avgStarRating": 4.5,
       "SpotImages": [
@@ -372,8 +366,8 @@ Returns the details of a spot specified by its id.
       ],
       "Owner": {
         "id": 1,
-        "firstName": "John",
-        "lastName": "Smith"
+        "firstName": "River",
+        "lastName": "Tam"
       }
     }
     ```
@@ -393,13 +387,13 @@ Returns the details of a spot specified by its id.
 
 ### Create a Spot
 
-Creates and returns a new spot.
+Creates and returns a new restaurant.
 
 - Require Authentication: true
 - Request
 
   - Method: POST
-  - Route path: /api/spots
+  - Route path: /api/restaurants
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -410,8 +404,6 @@ Creates and returns a new spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123
@@ -433,13 +425,11 @@ Creates and returns a new spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-19 20:39:36"
     }
     ```
 
@@ -458,8 +448,6 @@ Creates and returns a new spot.
         "city": "City is required",
         "state": "State is required",
         "country": "Country is required",
-        "lat": "Latitude must be within -90 and 90",
-        "lng": "Longitude must be within -180 and 180",
         "name": "Name must be less than 50 characters",
         "description": "Description is required",
         "price": "Price per day must be a positive number"
@@ -469,14 +457,14 @@ Creates and returns a new spot.
 
 ### Add an Image to a Spot based on the Spot's id
 
-Create and return a new image for a spot specified by id.
+Create and return a new image for a restaurant specified by id.
 
 - Require Authentication: true
 - Require proper authorization: Spot must belong to the current user
 - Request
 
   - Method: POST
-  - Route path: /api/spots/:spotId/images
+  - Route path: /api/restaurants/:restaurantId/images
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -518,14 +506,14 @@ Create and return a new image for a spot specified by id.
 
 ### Edit a Spot
 
-Updates and returns an existing spot.
+Updates and returns an existing restaurant.
 
 - Require Authentication: true
 - Require proper authorization: Spot must belong to the current user
 - Request
 
   - Method: PUT
-  - Route path: /api/spots/:spotId
+  - Route path: /api/restaurants/:restaurantId
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -536,8 +524,6 @@ Updates and returns an existing spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123
@@ -559,13 +545,11 @@ Updates and returns an existing spot.
       "city": "San Francisco",
       "state": "California",
       "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
       "name": "App Academy",
       "description": "Place where web developers are created",
       "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-20 10:06:40"
     }
     ```
 
@@ -584,8 +568,6 @@ Updates and returns an existing spot.
         "city": "City is required",
         "state": "State is required",
         "country": "Country is required",
-        "lat": "Latitude must be within -90 and 90",
-        "lng": "Longitude must be within -180 and 180",
         "name": "Name must be less than 50 characters",
         "description": "Description is required",
         "price": "Price per day must be a positive number"
@@ -608,14 +590,14 @@ Updates and returns an existing spot.
 
 ### Delete a Spot
 
-Deletes an existing spot.
+Deletes an existing restaurant.
 
 - Require Authentication: true
 - Require proper authorization: Spot must belong to the current user
 - Request
 
   - Method: DELETE
-  - Route path: /api/spots/:spotId
+  - Route path: /api/restaurants/:restaurantId
   - Body: none
 
 - Successful Response
@@ -670,15 +652,15 @@ Returns all the reviews written by the current user.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "restaurantId": 1,
+          "review": "This was an awesome restaurant!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
           "User": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "firstName": "River",
+            "lastName": "Tam"
           },
           "Spot": {
             "id": 1,
@@ -687,8 +669,6 @@ Returns all the reviews written by the current user.
             "city": "San Francisco",
             "state": "California",
             "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
             "name": "App Academy",
             "price": 123,
             "previewImage": "image url"
@@ -706,13 +686,13 @@ Returns all the reviews written by the current user.
 
 ### Get all Reviews by a Spot's id
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a restaurant specified by id.
 
 - Require Authentication: false
 - Request
 
   - Method: GET
-  - Route path: /api/spots/:spotId/reviews
+  - Route path: /api/restaurants/:restaurantId/reviews
   - Body: none
 
 - Successful Response
@@ -728,15 +708,15 @@ Returns all the reviews that belong to a spot specified by id.
         {
           "id": 1,
           "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
+          "restaurantId": 1,
+          "review": "This was an awesome restaurant!",
           "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
           "User": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
+            "firstName": "River",
+            "lastName": "Tam"
           },
           "ReviewImages": [
             {
@@ -764,20 +744,20 @@ Returns all the reviews that belong to a spot specified by id.
 
 ### Create a Review for a Spot based on the Spot's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new review for a restaurant specified by id.
 
 - Require Authentication: true
 - Request
 
   - Method: POST
-  - Route path: /api/spots/:spotId/reviews
+  - Route path: /api/restaurants/:restaurantId/reviews
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome restaurant!",
       "stars": 5
     }
     ```
@@ -793,11 +773,11 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "restaurantId": 1,
+      "review": "This was an awesome restaurant!",
       "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-19 20:39:36"
     }
     ```
 
@@ -840,7 +820,7 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "User already has a review for this spot"
+      "message": "User already has a review for this restaurant"
     }
     ```
 
@@ -921,7 +901,7 @@ Update and return an existing review.
 
     ```json
     {
-      "review": "This was an awesome spot!",
+      "review": "This was an awesome restaurant!",
       "stars": 5
     }
     ```
@@ -937,11 +917,11 @@ Update and return an existing review.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
+      "restaurantId": 1,
+      "review": "This was an awesome restaurant!",
       "stars": 5,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-20 10:06:40"
     }
     ```
 
@@ -1013,17 +993,17 @@ Delete an existing review.
     }
     ```
 
-## BOOKINGS
+## RESERVATIONS
 
 ### Get all of the Current User's Bookings
 
-Return all the bookings that the current user has made.
+Return all the reservations that the current user has made.
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - Route path: /api/bookings/current
+  - Route path: /api/reservations/current
   - Body: none
 
 - Successful Response
@@ -1038,7 +1018,7 @@ Return all the bookings that the current user has made.
       "Bookings": [
         {
           "id": 1,
-          "spotId": 1,
+          "restaurantId": 1,
           "Spot": {
             "id": 1,
             "ownerId": 1,
@@ -1046,17 +1026,15 @@ Return all the bookings that the current user has made.
             "city": "San Francisco",
             "state": "California",
             "country": "United States of America",
-            "lat": 37.7645358,
-            "lng": -122.4730327,
             "name": "App Academy",
             "price": 123,
             "previewImage": "image url"
           },
           "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "startDate": "2024-11-19",
+          "endDate": "2024-11-20",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36"
         }
       ]
     }
@@ -1064,16 +1042,16 @@ Return all the bookings that the current user has made.
 
 ### Get all Bookings for a Spot based on the Spot's id
 
-Return all the bookings for a spot specified by id.
+Return all the reservations for a restaurant specified by id.
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - Route path: /api/spots/:spotId/bookings
+  - Route path: /api/restaurants/:restaurantId/reservations
   - Body: none
 
-- Successful Response: If you ARE NOT the owner of the spot.
+- Successful Response: If you ARE NOT the owner of the restaurant.
 
   - Status Code: 200
   - Headers:
@@ -1084,15 +1062,15 @@ Return all the bookings for a spot specified by id.
     {
       "Bookings": [
         {
-          "spotId": 1,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20"
+          "restaurantId": 1,
+          "startDate": "2024-11-19",
+          "endDate": "2024-11-20"
         }
       ]
     }
     ```
 
-- Successful Response: If you ARE the owner of the spot.
+- Successful Response: If you ARE the owner of the restaurant.
 
   - Status Code: 200
   - Headers:
@@ -1105,16 +1083,16 @@ Return all the bookings for a spot specified by id.
         {
           "User": {
             "id": 2,
-            "firstName": "John",
-            "lastName": "Smith"
+            "firstName": "River",
+            "lastName": "Tam"
           },
           "id": 1,
-          "spotId": 1,
+          "restaurantId": 1,
           "userId": 2,
-          "startDate": "2021-11-19",
-          "endDate": "2021-11-20",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "startDate": "2024-11-19",
+          "endDate": "2024-11-20",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36"
         }
       ]
     }
@@ -1135,22 +1113,22 @@ Return all the bookings for a spot specified by id.
 
 ### Create a Booking from a Spot based on the Spot's id
 
-Create and return a new booking from a spot specified by id.
+Create and return a new reservation from a restaurant specified by id.
 
 - Require Authentication: true
 - Require proper authorization: Spot must NOT belong to the current user
 - Request
 
   - Method: POST
-  - Route path: /api/spots/:spotId/bookings
+  - Route path: /api/restaurants/:restaurantId/reservations
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20"
     }
     ```
 
@@ -1164,12 +1142,12 @@ Create and return a new booking from a spot specified by id.
     ```json
     {
       "id": 1,
-      "spotId": 1,
+      "restaurantId": 1,
       "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20",
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-19 20:39:36"
     }
     ```
 
@@ -1212,32 +1190,32 @@ Create and return a new booking from a spot specified by id.
 
     ```json
     {
-      "message": "Sorry, this spot is already booked for the specified dates",
+      "message": "Sorry, this restaurant is already booked for the specified dates",
       "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
+        "startDate": "Start date conflicts with an existing reservation",
+        "endDate": "End date conflicts with an existing reservation"
       }
     }
     ```
 
 ### Edit a Booking
 
-Update and return an existing booking.
+Update and return an existing reservation.
 
 - Require Authentication: true
 - Require proper authorization: Booking must belong to the current user
 - Request
 
   - Method: PUT
-  - Route path: /api/bookings/:bookingId
+  - Route path: /api/reservations/:reservationId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20"
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20"
     }
     ```
 
@@ -1251,12 +1229,12 @@ Update and return an existing booking.
     ```json
     {
       "id": 1,
-      "spotId": 1,
+      "restaurantId": 1,
       "userId": 2,
-      "startDate": "2021-11-19",
-      "endDate": "2021-11-20",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20",
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-20 10:06:40"
     }
     ```
 
@@ -1290,7 +1268,7 @@ Update and return an existing booking.
     }
     ```
 
-- Error response: Can't edit a booking that's past the end date
+- Error response: Can't edit a reservation that's past the end date
 
   - Status Code: 403
   - Headers:
@@ -1299,7 +1277,7 @@ Update and return an existing booking.
 
     ```json
     {
-      "message": "Past bookings can't be modified"
+      "message": "Past reservations can't be modified"
     }
     ```
 
@@ -1312,17 +1290,17 @@ Update and return an existing booking.
 
     ```json
     {
-      "message": "Sorry, this spot is already booked for the specified dates",
+      "message": "Sorry, this restaurant is already booked for the specified dates",
       "errors": {
-        "startDate": "Start date conflicts with an existing booking",
-        "endDate": "End date conflicts with an existing booking"
+        "startDate": "Start date conflicts with an existing reservation",
+        "endDate": "End date conflicts with an existing reservation"
       }
     }
     ```
 
 ### Delete a Booking
 
-Delete an existing booking.
+Delete an existing reservation.
 
 - Require Authentication: true
 - Require proper authorization: Booking must belong to the current user or the
@@ -1330,7 +1308,7 @@ Delete an existing booking.
 - Request
 
   - Method: DELETE
-  - Route path: /api/bookings/:bookingId
+  - Route path: /api/reservations/:reservationId
   - Body: none
 
 - Successful Response
@@ -1383,7 +1361,7 @@ Delete an existing image for a Spot.
 - Request
 
   - Method: DELETE
-  - Route path: /api/spot-images/:imageId
+  - Route path: /api/restaurant-images/:imageId
   - Body: none
 
 - Successful Response
@@ -1452,18 +1430,16 @@ Delete an existing image for a Review.
 
 ## Add Query Filters to Get All Spots
 
-Return spots filtered by query parameters.
+Return restaurants filtered by query parameters.
 
 - Require Authentication: false
 - Request
 
   - Method: GET
-  - Route path: /api/spots
+  - Route path: /api/restaurants
   - Query Parameters
     - page: integer, minimum: 1, default: 1
     - size: integer, minimum: 1, maximum: 20, default: 20
-    - minLat: decimal, optional
-    - maxLat: decimal, optional
     - minLng: decimal, optional
     - maxLng: decimal, optional
     - minPrice: decimal, optional, minimum: 0
@@ -1487,13 +1463,11 @@ Return spots filtered by query parameters.
           "city": "San Francisco",
           "state": "California",
           "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
           "name": "App Academy",
           "description": "Place where web developers are created",
           "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
           "avgRating": 4.5,
           "previewImage": "image url"
         }
@@ -1516,14 +1490,11 @@ Return spots filtered by query parameters.
       "errors": {
         "page": "Page must be greater than or equal to 1",
         "size": "Size must be between 1 and 20",
-        "maxLat": "Maximum latitude is invalid",
-        "minLat": "Minimum latitude is invalid",
-        "minLng": "Maximum longitude is invalid",
-        "maxLng": "Minimum longitude is invalid",
         "minPrice": "Minimum price must be greater than or equal to 0",
         "maxPrice": "Maximum price must be greater than or equal to 0"
       }
     }
     ```
 # MOD-5-PROJECT
+
 
