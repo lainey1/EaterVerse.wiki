@@ -67,8 +67,8 @@ Returns the information about the current user that is logged in.
     {
       "user": {
         "id": 1,
-        "firstName": "River",
-        "lastName": "Tam",
+        "first_name": "River",
+        "last_name": "Tam",
         "email": "River.Tam@firefly.com",
         "username": "RiverTam"
       }
@@ -120,8 +120,8 @@ information.
     {
       "user": {
         "id": 1,
-        "firstName": "River",
-        "lastName": "Tam",
+        "first_name": "River",
+        "last_name": "Tam",
         "email": "River.Tam@firefly.com",
         "username": "RiverTam"
       }
@@ -174,8 +174,8 @@ user's information.
 
     ```json
     {
-      "firstName": "River",
-      "lastName": "Tam",
+      "first_name": "River",
+      "last_name": "Tam",
       "email": "River.Tam@firefly.com",
       "username": "RiverTam",
       "password": "secret password"
@@ -193,8 +193,8 @@ user's information.
     {
       "user": {
         "id": 1,
-        "firstName": "River",
-        "lastName": "Tam",
+        "first_name": "River",
+        "last_name": "Tam",
         "email": "River.Tam@firefly.com",
         "username": "RiverTam"
       }
@@ -231,8 +231,8 @@ user's information.
       "errors": {
         "email": "Invalid email",
         "username": "Username is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "first_name": "First Name is required",
+        "last_name": "Last Name is required"
       }
     }
     ```
@@ -269,16 +269,22 @@ Returns all the restaurants.
           "state": "NY",
           "country": "USA",
           "email": "contact@burgerhaven.com",
-          "phoneNumber": "212-555-6789",
+          "phone_number": "212-555-6789",
           "website": "https://www.burgerhaven.com",
           "cuisine": "Burger",
           "description": "Juicy gourmet burgers and hand-cut fries.",
-          "pricePoint": 2,
-          "priceRange": "$11 - $30",
+          "price_point": 2,
+          "price_range": "$11 - $30",
           "created_at": "2024-12-16T10:00:00Z",
           "updated_at": "2024-12-16T10:00:00Z",
-          "avgRating": 4.5,
-          "numReviews": 120
+          "avg_rating": 4.5,
+          "num_reviews": 120,
+          "Images": {
+            "id": 1,
+            "restaurant_id": 1,
+            "preview": true,
+            "url": "Image_url"
+          }
         },
         {
           "id": 2,
@@ -289,16 +295,22 @@ Returns all the restaurants.
           "state": "CA",
           "country": "USA",
           "email": "bonjour@chezparis.com",
-          "phoneNumber": "415-555-1234",
+          "phone_number": "415-555-1234",
           "website": "https://www.chezparis.com",
           "cuisine": "French",
           "description": "Classic French dishes with a modern twist.",
-          "pricePoint": 4,
-          "priceRange": "$61 - $100",
+          "price_point": 4,
+          "price_range": "$61 - $100",
           "created_at": "2024-12-16T10:00:00Z",
           "updated_at": "2024-12-16T10:00:00Z",
-          "avgRating": 4.7,
-          "numReviews": 85
+          "avg_rating": 4.7,
+          "num_reviews": 85,
+          "Images": {
+            "id": 1,
+            "restaurant_id": 1,
+            "preview": true,
+            "url": "Image_url"
+          }
         },
         {
           "id": 3,
@@ -309,16 +321,22 @@ Returns all the restaurants.
           "state": "IL",
           "country": "USA",
           "email": "info@trattoriaitaliana.com",
-          "phoneNumber": "312-555-2468",
+          "phone_number": "312-555-2468",
           "website": "https://www.trattoriaitaliana.com",
           "cuisine": "Italian",
           "description": "Authentic Italian pasta and wood-fired pizzas.",
-          "pricePoint": 3,
-          "priceRange": "$31 - $60",
+          "price_point": 3,
+          "price_range": "$31 - $60",
           "created_at": "2024-12-16T10:00:00Z",
           "updated_at": "2024-12-16T10:00:00Z",
-          "avgRating": 4.8,
-          "numReviews": 95
+          "avg_rating": 4.8,
+          "num_reviews": 95,
+          "Images": {
+            "id": 1,
+            "restaurant_id": 1,
+            "preview": true,
+            "url": "Image_url"
+          }
         },
         {
           "id": 4,
@@ -328,17 +346,23 @@ Returns all the restaurants.
           "city": "Los Angeles",
           "state": "CA",
           "country": "USA",
-          "phoneNumber": "213-555-9876",
+          "phone_number": "213-555-9876",
           "email": "hello@sushistation.com",
           "website": "https://www.sushistation.com",
           "cuisine": "Japanese",
           "description": "Fresh sushi and sashimi served daily.",
-          "pricePoint": 3,
-          "priceRange": "$31 - $60",
+          "price_point": 3,
+          "price_range": "$31 - $60",
           "created_at": "2024-12-16T10:00:00Z",
           "updated_at": "2024-12-16T10:00:00Z",
-          "avgRating": 4.6,
-          "numReviews": 100
+          "avg_rating": 4.6,
+          "num_reviews": 100,
+          "Images": {
+            "id": 1,
+            "restaurant_id": 1,
+            "preview": true,
+            "url": "Image_url"
+          }
         }
       ]
     }
@@ -362,14 +386,72 @@ Returns all the restaurants owned (created) by the current user.
     - Content-Type: application/json
   - Body:
 
-For Routes-
+<!-- For Routes- -->
 
-```sql
-WHEN pricePoint = 1 THEN "$1 - $10"
-WHEN pricePoint = 2 THEN "$11 - $30"
-WHEN pricePoint = 3 THEN "$31 - $60"
-WHEN pricePoint = 4 THEN "$61 - $100"
-WHEN pricePoint = 5 THEN "Over $100"
+<!-- // WHEN price_point = 1 THEN "$1 - $10"
+// WHEN price_point = 2 THEN "$11 - $30"
+// WHEN price_point = 3 THEN "$31 - $60"
+// WHEN price_point = 4 THEN "$61 - $100"
+// WHEN price_point = 5 THEN "Over $100" -->
+
+```json
+
+{
+      "Restaurants": [
+        {
+          "id": 1,
+          "owner_id": 1,
+          "name": "Burger Haven",
+          "address": "123 Burger Lane",
+          "city": "New York",
+          "state": "NY",
+          "country": "USA",
+          "email": "contact@burgerhaven.com",
+          "phone_number": "212-555-6789",
+          "website": "https://www.burgerhaven.com",
+          "cuisine": "Burger",
+          "description": "Juicy gourmet burgers and hand-cut fries.",
+          "price_point": 2,
+          "price_range": "$11 - $30",
+          "created_at": "2024-12-16T10:00:00Z",
+          "updated_at": "2024-12-16T10:00:00Z",
+          "avg_rating": 4.5,
+          "num_reviews": 120,
+          "Images": {
+            "id": 1,
+            "restaurant_id": 1,
+            "preview": true,
+            "url": "Image_url"
+          }
+        },
+        {
+          "id": 2,
+          "owner_id": 2,
+          "name": "Chez Paris",
+          "address": "456 Rue de Paris",
+          "city": "San Francisco",
+          "state": "CA",
+          "country": "USA",
+          "email": "bonjour@chezparis.com",
+          "phone_number": "415-555-1234",
+          "website": "https://www.chezparis.com",
+          "cuisine": "French",
+          "description": "Classic French dishes with a modern twist.",
+          "price_point": 4,
+          "price_range": "$61 - $100",
+          "created_at": "2024-12-16T10:00:00Z",
+          "updated_at": "2024-12-16T10:00:00Z",
+          "avg_rating": 4.7,
+          "num_reviews": 85,
+          "Images": {
+            "id": 1,
+            "restaurant_id": 1,
+            "preview": true,
+            "url": "Image_url"
+          }
+        },
+      ]
+}
 ```
 
 ### Get details of a Restaurant from an id
@@ -380,7 +462,7 @@ Returns the details of a restaurant specified by its id.
 - Request
 
   - Method: GET
-  - Route path: /api/restaurants/:restaurantId
+  - Route path: /api/restaurants/:restaurant_id
   - Body: none
 
 - Successful Response
@@ -402,32 +484,34 @@ Returns the details of a restaurant specified by its id.
         "state": "NY",
         "country": "USA",
         "email": "contact@burgerhaven.com",
-        "phoneNumber": "212-555-6789",
+        "phone_number": "212-555-6789",
         "website": "https://www.burgerhaven.com",
         "cuisine": "Burger",
         "description": "Juicy gourmet burgers and hand-cut fries.",
-        "pricePoint": 2,
-        "priceRange": "$11 - $30",
+        "price_point": 2,
+        "price_range": "$11 - $30",
         "created_at": "2024-12-16T10:00:00Z",
         "updated_at": "2024-12-16T10:00:00Z",
-        "avgRating": 4.5,
-        "numReviews": 120,
-        "RestaurantImages": [
+        "avg_rating": 4.5,
+        "num_reviews": 120,
+        "Images": [
           {
             "id": 1,
+            "restaurant_id": 1,
             "url": "image url",
             "preview": true
           },
           {
             "id": 2,
+            "restaurant_id": 1,
             "url": "image url",
             "preview": false
           }
         ],
         "Owner": {
           "id": 1,
-          "firstName": "John",
-          "lastName": "Smith"
+          "first_name": "John",
+          "last_name": "Smith"
         }
       }
     ]
@@ -468,12 +552,11 @@ Creates and returns a new restaurant.
       "state": "OR",
       "country": "USA",
       "email": "info@veganvibes.com",
-      "phoneNumber": "503-555-3456",
+      "phone_number": "503-555-3456",
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 3,
-      "priceRange": "$31 - $60"
+      "price_point": 3,
     }
     ```
 
@@ -494,12 +577,12 @@ Creates and returns a new restaurant.
       "state": "OR",
       "country": "USA",
       "email": "info@veganvibes.com",
-      "phoneNumber": "503-555-3456",
+      "phone_number": "503-555-3456",
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 3,
-      "priceRange": "$31 - $60",
+      "price_point": 3,
+      "price_range": "$31 - $60",
       "created_at": "2024-12-16T10:00:00Z",
       "updated_at": "2024-12-16T10:00:00Z"
     }
@@ -522,9 +605,10 @@ Creates and returns a new restaurant.
         "state": "State is required",
         "country": "Country is required",
         "email": "Valid email required",
+        "phone_number": "Valid phone number required",
         "cuisine": "Cuisine must be selected from list",
         "description": "Description is required",
-        "pricePoint": "Must be a number between 1 and 5"
+        "price_point": "Must be a number between 1 and 5"
       }
     }
     ```
@@ -538,13 +622,15 @@ Create and return a new image for a restaurant specified by id.
 - Request
 
   - Method: POST
-  - Route path: /api/restaurants/:restaurantId/images
+  - Route path: /api/restaurants/:restaurant_id/images
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
+      "restaurant_id": 1,
+      "owner_id": 1,
       "url": "image url",
       "preview": true
     }
@@ -587,7 +673,7 @@ Updates and returns an existing restaurant.
 - Request
 
   - Method: PUT
-  - Route path: /api/restaurants/:restaurantId
+  - Route path: /api/restaurants/:restaurant_id
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -601,12 +687,11 @@ Updates and returns an existing restaurant.
       "state": "OR",
       "country": "USA",
       "email": "info@veganvibes.com",
-      "phoneNumber": "503-555-3456",
+      "phone_number": "503-555-3456",
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 2,
-      "priceRange": "$11 - $30",
+      "price_point": 2,
     }
 
 
@@ -622,21 +707,21 @@ Updates and returns an existing restaurant.
     ```json
     {
       "id": 5,
-      "ownerId": 1,
+      "owner_id": 1,
       "name": "Vegan Vibes",
       "address": "101 Vegan Way",
       "city": "Portland",
       "state": "OR",
       "country": "USA",
       "email": "info@veganvibes.com",
-      "phoneNumber": "503-555-3456",
+      "phone_number": "503-555-3456",
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 2,
-      "priceRange": "$11 - $30",
-      "createdAt": "2024-11-19 20:39:36",
-      "updatedAt": "2024-11-20 10:06:40"
+      "price_point": 2,
+      "price_range": "$11 - $30",
+      "created_at": "2024-11-19 20:39:36",
+      "updated_at": "2024-11-20 10:06:40"
     }
     ```
 
@@ -655,13 +740,13 @@ Updates and returns an existing restaurant.
         "city": "City is required",
         "state": "State is required",
         "country": "Country is required",
-        "phoneNumber": "503-555-3456",
-        "email": "info@veganvibes.com",
-        "website": "https://www.veganvibes.com",
+        "phone_number": "Phone number is required",
+        "email": "Email is required",
+        "website": "Website is required",
         "name": "Country is required",
-        "cuisine": "Vegan",
+        "cuisine": "Cuisine type is required",
         "description": "Description must be at least than 30 characters",
-        "pricePoint": "pricePoint should be a number between 1 and 5"
+        "price_point": "Price point should be a number between 1 and 5"
       }
     }
     ```
@@ -688,7 +773,7 @@ Deletes an existing restaurant.
 - Request
 
   - Method: DELETE
-  - Route path: /api/restaurants/:restaurantId
+  - Route path: /api/restaurants/:restaurant_id
   - Body: none
 
 - Successful Response
@@ -742,40 +827,35 @@ Returns all the reviews written by the current user.
       "Reviews": [
         {
           "id": 1,
-          "userId": 1,
-          "restaurantId": 1,
+          "user_id": 1,
+          "restaurant_id": 1,
           "review": "This was an awesome restaurant!",
           "stars": 5,
-          "createdAt": "2024-11-19 20:39:36",
-          "updatedAt": "2024-11-19 20:39:36",
+          "created_at": "2024-11-19 20:39:36",
+          "updated_at": "2024-11-19 20:39:36",
           "User": {
             "id": 1,
-            "firstName": "River",
-            "lastName": "Tam"
+            "first_name": "River",
+            "last_name": "Tam"
           },
           "Restaurant": {
             "id": 1,
-            "ownerId": 1,
-            {
-              "id": 1,
-              "name": "Burger Haven",
-              "address": "123 Burger Lane",
-              "city": "New York",
-              "state": "NY",
-              "country": "USA",
-              "cuisine": "Burger",
-              "pricePoint": 2,
-              "priceRange": "$11 - $30",
-
-            },
-          }
-          "ReviewImages": [
+            "owner_id": 1,
+            "name": "Burger Haven",
+            "address": "123 Burger Lane",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "cuisine": "Burger",
+            "price_point": 2,
+            "price_range": "$11 - $30",
+          },
+          "Images": [
             {
               "id": 1,
               "url": "image url"
             }
           ]
-
         }
       ]
     }
@@ -789,7 +869,7 @@ Returns all the reviews that belong to a restaurant specified by id.
 - Request
 
   - Method: GET
-  - Route path: /api/restaurants/:restaurantId/reviews
+  - Route path: /api/restaurants/:restaurant_id/reviews
   - Body: none
 
 - Successful Response
@@ -804,18 +884,18 @@ Returns all the reviews that belong to a restaurant specified by id.
       "Reviews": [
         {
           "id": 1,
-          "userId": 1,
-          "restaurantId": 1,
+          "user_id": 1,
+          "restaurant_id": 1,
           "review": "This was an awesome restaurant!",
           "stars": 5,
-          "createdAt": "2024-11-19 20:39:36",
-          "updatedAt": "2024-11-19 20:39:36",
+          "created_at": "2024-11-19 20:39:36",
+          "updated_at": "2024-11-19 20:39:36",
           "User": {
             "id": 1,
-            "firstName": "River",
-            "lastName": "Tam"
+            "first_name": "River",
+            "last_name": "Tam"
           },
-          "ReviewImages": [
+          "Images": [
             {
               "id": 1,
               "url": "image url"
@@ -847,7 +927,7 @@ Create and return a new review for a restaurant specified by id.
 - Request
 
   - Method: POST
-  - Route path: /api/restaurants/:restaurantId/reviews
+  - Route path: /api/restaurants/:restaurant_id/reviews
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -869,12 +949,12 @@ Create and return a new review for a restaurant specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "restaurantId": 1,
+      "user_id": 1,
+      "restaurant_id": 1,
       "review": "This was an awesome restaurant!",
       "stars": 5,
-      "createdAt": "2024-11-19 20:39:36",
-      "updatedAt": "2024-11-19 20:39:36"
+      "created_at": "2024-11-19 20:39:36",
+      "updated_at": "2024-11-19 20:39:36"
     }
     ```
 
@@ -1013,12 +1093,12 @@ Update and return an existing review.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "restaurantId": 1,
+      "user_id": 1,
+      "restaurant_id": 1,
       "review": "This was an awesome restaurant!",
       "stars": 5,
-      "createdAt": "2024-11-19 20:39:36",
-      "updatedAt": "2024-11-20 10:06:40"
+      "created_at": "2024-11-19 20:39:36",
+      "updated_at": "2024-11-20 10:06:40"
     }
     ```
 
@@ -1115,7 +1195,7 @@ Return all the reservations that the current user has made.
       "Reservations": [
         {
           "id": 1,
-          "restaurantId": 1,
+          "restaurant_id": 1,
           "Restaurant": {
             "id": 1,
             "name": "Burger Haven",
@@ -1124,14 +1204,16 @@ Return all the reservations that the current user has made.
             "state": "NY",
             "country": "USA",
             "email": "contact@burgerhaven.com",
-            "phoneNumber": "212-555-6789",
+            "phone_number": "212-555-6789",
             "website": "https://www.burgerhaven.com"
           },
-          "userId": 2,
-          "Date": "2024-11-19",
-          "startTime": "06:00 PM",
-          "createdAt": "2024-11-19 20:39:36",
-          "updatedAt": "2024-11-19 20:39:36"
+          "first_name": "John",
+          "last_name": "Smith",
+          "date": "2024-11-19",
+          "start_time": "06:00 PM",
+          "party_size": 5,
+          "created_at": "2024-11-19 20:39:36",
+          "updated_at": "2024-11-19 20:39:36"
         }
       ]
     }
@@ -1145,7 +1227,7 @@ Return all the reservations for a restaurant specified by id.
 - Request
 
   - Method: GET
-  - Route path: /api/restaurants/:restaurantId/reservations
+  - Route path: /api/restaurants/:restaurant_id/reservations
   - Body: none
 
 - Successful Response: If you ARE NOT the owner of the restaurant.
@@ -1159,8 +1241,10 @@ Return all the reservations for a restaurant specified by id.
     {
       "Reservations": [
         {
-          "restaurantId": 1,
-          "Date": "2024-11-19"
+          "restaurant_id": 1,
+          "date": "2024-11-19",
+          "start_time": "06:00 PM",
+          "party_size": 5,
         }
       ]
     }
@@ -1179,18 +1263,33 @@ Return all the reservations for a restaurant specified by id.
         {
           "User": {
             "id": 2,
-            "firstName": "River",
-            "lastName": "Tam"
+            "first_name": "River",
+            "last_name": "Tam"
           },
           "id": 1,
-          "restaurantId": 1,
-          "userId": 2,
-          "Date": "2024-11-19",
-          "startTime": "06:00 PM",
-          "createdAt": "2024-11-19 20:39:36",
-          "updatedAt": "2024-11-19 20:39:36"
+          "restaurant_id": 1,
+          "first_name": "John",
+          "last_name": "Smith",
+          "date": "2024-11-19",
+          "start_time": "06:00 PM",
+          "party_size": 5,
+          "created_at": "2024-11-19 20:39:36",
+          "updated_at": "2024-11-19 20:39:36"
         }
       ]
+    }
+    ```
+
+- Error Response: If you ARE NOT the owner and NOT the reserver.
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "message": "You are not authorized"
     }
     ```
 
@@ -1216,7 +1315,7 @@ Create and return a new reservation from a restaurant specified by id.
 - Request
 
   - Method: POST
-  - Route path: /api/restaurants/:restaurantId/reservations
+  - Route path: /api/restaurants/:restaurant_id/reservations
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -1224,7 +1323,8 @@ Create and return a new reservation from a restaurant specified by id.
     ```json
     {
       "date": "2024-11-19",
-      "startTime": "06:00 PM"
+      "start_time": "06:00 PM",
+      "party_size": 5
     }
     ```
 
@@ -1238,12 +1338,13 @@ Create and return a new reservation from a restaurant specified by id.
     ```json
     {
       "id": 1,
-      "restaurantId": 1,
-      "userId": 2,
+      "restaurant_id": 1,
+      "user_id": 2,
       "date": "2024-11-19",
-      "startTime": "06:00 PM",
-      "createdAt": "2024-11-19 20:39:36",
-      "updatedAt": "2024-11-19 20:39:36"
+      "start_time": "06:00 PM",
+      "part_size": 5,
+      "created_at": "2024-11-19 20:39:36",
+      "updated_at": "2024-11-19 20:39:36"
     }
     ```
 
@@ -1259,7 +1360,8 @@ Create and return a new reservation from a restaurant specified by id.
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
         "date": "Reservation date cannot be in the past",
-        "startTime": "Start time must be within business hours"
+        "start_time": "Start time must be within business hours",
+        "party_size": "Please indicate your party size",
       }
     }
     ```
@@ -1286,10 +1388,10 @@ Create and return a new reservation from a restaurant specified by id.
 
     ```json
     {
-      "message": "Sorry, this restaurant is already booked for the specified dates",
+      "message": "Sorry no more availability",
       "errors": {
-        "startDate": "Start date conflicts with an existing reservation",
-        "startTime": "Start time must be within business hours"
+        "startdate": "Start date conflicts with an existing reservation",
+        "start_time": "Start time must be within business hours"
       }
     }
     ```
@@ -1311,7 +1413,8 @@ Update and return an existing reservation.
     ```json
     {
       "sate": "2024-11-19",
-      "startTime": "07:00 PM"
+      "start_time": "07:00 PM",
+      "party_size": 5,
     }
     ```
 
@@ -1325,12 +1428,14 @@ Update and return an existing reservation.
     ```json
     {
       "id": 1,
-      "restaurantId": 1,
-      "userId": 2,
+      "restaurant_id": 1,
+      "first_name": "John",
+      "last_name": "Smith",
       "date": "2024-11-19",
-      "startTime": "07:00 PM",
-      "createdAt": "2024-11-19 20:39:36",
-      "updatedAt": "2024-11-20 10:06:40"
+      "start_time": "07:00 PM",
+      "party_size": 5,
+      "created_at": "2024-11-19 20:39:36",
+      "updated_at": "2024-11-20 10:06:40"
     }
     ```
 
@@ -1346,7 +1451,8 @@ Update and return an existing reservation.
       "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
       "errors": {
         "date": "Reservation date cannot be in the past",
-        "startTime": "Start time must be within business hours"
+        "start_time": "Start time must be within business hours",
+        "party_size": "Please indicate your party size",
       }
     }
     ```
@@ -1386,10 +1492,10 @@ Update and return an existing reservation.
 
     ```json
     {
-      "message": "Sorry, this restaurant is already booked for the specified dates",
+      "message": "Sorry no more availability",
       "errors": {
-        "startDate": "Start date conflicts with an existing reservation",
-        "endDate": "End date conflicts with an existing reservation"
+        "startdate": "Start date conflicts with an existing reservation",
+        "enddate": "End date conflicts with an existing reservation"
       }
     }
     ```
@@ -1538,6 +1644,10 @@ Return restaurants filtered by query parameters.
     - size: integer, minimum: 1, maximum: 20, default: 20
     - minPrice: decimal, optional, minimum: 0
     - maxPrice: decimal, optional, minimum: 0
+    - cuisine: string
+    - price_point: integer, minimum: 1, maximum: 5
+    - city: string
+    - avg_rating: float
   - Body: none
 
 - Successful Response
@@ -1562,9 +1672,9 @@ Return restaurants filtered by query parameters.
           "email": "contact@burgerhaven.com",
           "name": "Burger Haven",
           "website": "https://www.burgerhaven.com",
-          "phoneNumber": "212-555-6789",
-          "pricePoint": 2,
-          "priceRange": "$11 - $30"
+          "phone_number": "212-555-6789",
+          "price_point": 2,
+          "price_range": "$11 - $30"
         }
       ],
       "page": 2,
