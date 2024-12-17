@@ -1536,8 +1536,6 @@ Return restaurants filtered by query parameters.
   - Query Parameters
     - page: integer, minimum: 1, default: 1
     - size: integer, minimum: 1, maximum: 20, default: 20
-    - minLng: decimal, optional
-    - maxLng: decimal, optional
     - minPrice: decimal, optional, minimum: 0
     - maxPrice: decimal, optional, minimum: 0
   - Body: none
