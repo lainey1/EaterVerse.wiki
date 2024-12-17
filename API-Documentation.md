@@ -258,7 +258,90 @@ Returns all the restaurants.
   - Body:
 
     ```json
-    ≈
+    {
+      "Restaurants": [
+        {
+          "id": 1,
+          "owner_id": 1,
+          "name": "Burger Haven",
+          "address": "123 Burger Lane",
+          "city": "New York",
+          "state": "NY",
+          "country": "USA",
+          "email": "contact@burgerhaven.com",
+          "phoneNumber": "212-555-6789",
+          "website": "https://www.burgerhaven.com",
+          "cuisine": "Burger",
+          "description": "Juicy gourmet burgers and hand-cut fries.",
+          "pricePoint": 2,
+          "priceRange": "$11 - $30",
+          "created_at": "2024-12-16T10:00:00Z",
+          "updated_at": "2024-12-16T10:00:00Z",
+          "avgRating": 4.5,
+          "numReviews": 120
+        },
+        {
+          "id": 2,
+          "owner_id": 2,
+          "name": "Chez Paris",
+          "address": "456 Rue de Paris",
+          "city": "San Francisco",
+          "state": "CA",
+          "country": "USA",
+          "email": "bonjour@chezparis.com",
+          "phoneNumber": "415-555-1234",
+          "website": "https://www.chezparis.com",
+          "cuisine": "French",
+          "description": "Classic French dishes with a modern twist.",
+          "pricePoint": 4,
+          "priceRange": "$61 - $100",
+          "created_at": "2024-12-16T10:00:00Z",
+          "updated_at": "2024-12-16T10:00:00Z",
+          "avgRating": 4.7,
+          "numReviews": 85
+        },
+        {
+          "id": 3,
+          "owner_id": 3,
+          "name": "Trattoria Italiana",
+          "address": "789 Pasta Place",
+          "city": "Chicago",
+          "state": "IL",
+          "country": "USA",
+          "email": "info@trattoriaitaliana.com",
+          "phoneNumber": "312-555-2468",
+          "website": "https://www.trattoriaitaliana.com",
+          "cuisine": "Italian",
+          "description": "Authentic Italian pasta and wood-fired pizzas.",
+          "pricePoint": 3,
+          "priceRange": "$31 - $60",
+          "created_at": "2024-12-16T10:00:00Z",
+          "updated_at": "2024-12-16T10:00:00Z",
+          "avgRating": 4.8,
+          "numReviews": 95
+        },
+        {
+          "id": 4,
+          "owner_id": 4,
+          "name": "Sushi Station",
+          "address": "789 Sushi Street",
+          "city": "Los Angeles",
+          "state": "CA",
+          "country": "USA",
+          "phoneNumber": "213-555-9876",
+          "email": "hello@sushistation.com",
+          "website": "https://www.sushistation.com",
+          "cuisine": "Japanese",
+          "description": "Fresh sushi and sashimi served daily.",
+          "pricePoint": 3,
+          "priceRange": "$31 - $60",
+          "created_at": "2024-12-16T10:00:00Z",
+          "updated_at": "2024-12-16T10:00:00Z",
+          "avgRating": 4.6,
+          "numReviews": 100
+        }
+      ]
+    }
     ```
 
 ### Get all Restaurants owned by the Current User
@@ -282,11 +365,11 @@ Returns all the restaurants owned (created) by the current user.
 For Routes-
 
 ```sql
-WHEN pricePoint = 1 THEN '$1 - $10'
-WHEN pricePoint = 2 THEN '$11 - $30'
-WHEN pricePoint = 3 THEN '$31 - $60'
-WHEN pricePoint = 4 THEN '$61 - $100'
-WHEN pricePoint = 5 THEN 'Over $100'
+WHEN pricePoint = 1 THEN "$1 - $10"
+WHEN pricePoint = 2 THEN "$11 - $30"
+WHEN pricePoint = 3 THEN "$31 - $60"
+WHEN pricePoint = 4 THEN "$61 - $100"
+WHEN pricePoint = 5 THEN "Over $100"
 ```
 
 ### Get details of a Restaurant from an id
@@ -324,67 +407,28 @@ Returns the details of a restaurant specified by its id.
         "cuisine": "Burger",
         "description": "Juicy gourmet burgers and hand-cut fries.",
         "pricePoint": 2,
+        "priceRange": "$11 - $30",
         "created_at": "2024-12-16T10:00:00Z",
         "updated_at": "2024-12-16T10:00:00Z",
         "avgRating": 4.5,
-        "numReviews": 120
-      },
-      {
-        "id": 2,
-        "owner_id": 2,
-        "name": "Chez Paris",
-        "address": "456 Rue de Paris",
-        "city": "San Francisco",
-        "state": "CA",
-        "country": "USA",
-        "email": "bonjour@chezparis.com",
-        "phoneNumber": "415-555-1234",
-        "website": "https://www.chezparis.com",
-        "cuisine": "French",
-        "description": "Classic French dishes with a modern twist.",
-        "pricePoint": 4,
-        "created_at": "2024-12-16T10:00:00Z",
-        "updated_at": "2024-12-16T10:00:00Z",
-        "avgRating": 4.7,
-        "numReviews": 85
-      },
-      {
-        "id": 3,
-        "owner_id": 3,
-        "name": "Trattoria Italiana",
-        "address": "789 Pasta Place",
-        "city": "Chicago",
-        "state": "IL",
-        "country": "USA",
-        "email": "info@trattoriaitaliana.com",
-        "phoneNumber": "312-555-2468",
-        "website": "https://www.trattoriaitaliana.com",
-        "cuisine": "Italian",
-        "description": "Authentic Italian pasta and wood-fired pizzas.",
-        "pricePoint": 3,
-        "created_at": "2024-12-16T10:00:00Z",
-        "updated_at": "2024-12-16T10:00:00Z",
-        "avgRating": 4.8,
-        "numReviews": 95
-      },
-      {
-        "id": 4,
-        "owner_id": 4,
-        "name": "Sushi Station",
-        "address": "789 Sushi Street",
-        "city": "Los Angeles",
-        "state": "CA",
-        "country": "USA",
-        "phoneNumber": "213-555-9876",
-        "email": "hello@sushistation.com",
-        "website": "https://www.sushistation.com",
-        "cuisine": "Japanese",
-        "description": "Fresh sushi and sashimi served daily.",
-        "pricePoint": 3,
-        "created_at": "2024-12-16T10:00:00Z",
-        "updated_at": "2024-12-16T10:00:00Z",
-        "avgRating": 4.6,
-        "numReviews": 100
+        "numReviews": 120,
+        "RestaurantImages": [
+          {
+            "id": 1,
+            "url": "image url",
+            "preview": true
+          },
+          {
+            "id": 2,
+            "url": "image url",
+            "preview": false
+          }
+        ],
+        "Owner": {
+          "id": 1,
+          "firstName": "John",
+          "lastName": "Smith"
+        }
       }
     ]
   }
@@ -428,7 +472,8 @@ Creates and returns a new restaurant.
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 3
+      "pricePoint": 3,
+      "priceRange": "$31 - $60"
     }
     ```
 
@@ -454,6 +499,7 @@ Creates and returns a new restaurant.
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
       "pricePoint": 3,
+      "priceRange": "$31 - $60",
       "created_at": "2024-12-16T10:00:00Z",
       "updated_at": "2024-12-16T10:00:00Z"
     }
@@ -559,7 +605,8 @@ Updates and returns an existing restaurant.
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 3,
+      "pricePoint": 2,
+      "priceRange": "$11 - $30",
     }
 
 
@@ -586,7 +633,8 @@ Updates and returns an existing restaurant.
       "website": "https://www.veganvibes.com",
       "cuisine": "Vegan",
       "description": "Plant-based cuisine that delights the senses.",
-      "pricePoint": 3,
+      "pricePoint": 2,
+      "priceRange": "$11 - $30",
       "createdAt": "2024-11-19 20:39:36",
       "updatedAt": "2024-11-20 10:06:40"
     }
@@ -717,6 +765,8 @@ Returns all the reviews written by the current user.
               "country": "USA",
               "cuisine": "Burger",
               "pricePoint": 2,
+              "priceRange": "$11 - $30",
+
             },
           }
           "ReviewImages": [
@@ -1515,7 +1565,8 @@ Return restaurants filtered by query parameters.
           "name": "Burger Haven",
           "website": "https://www.burgerhaven.com",
           "phoneNumber": "212-555-6789",
-          "pricePoint": 2
+          "pricePoint": 2,
+          "priceRange": "$11 - $30"
         }
       ],
       "page": 2,
@@ -1541,3 +1592,7 @@ Return restaurants filtered by query parameters.
       }
     }
     ```
+
+```
+
+```
