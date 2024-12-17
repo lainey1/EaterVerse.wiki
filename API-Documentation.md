@@ -239,6 +239,1555 @@ user's information.
 
 ## RESTAURANTS
 
+### Get all Restaurants
+
+Returns all the restaurants.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - Route path: /api/restaurants
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    ≈
+    ```
+
+### Get all Restaurants owned by the Current User
+
+Returns all the restaurants owned (created) by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - Route path: /api/restaurants/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+For Routes-
+
+```sql
+WHEN pricePoint = 1 THEN '$1 - $10'
+WHEN pricePoint = 2 THEN '$11 - $30'
+WHEN pricePoint = 3 THEN '$31 - $60'
+WHEN pricePoint = 4 THEN '$61 - $100'
+WHEN pricePoint = 5 THEN 'Over $100'
+```
+
+### Get details of a Restaurant from an id
+
+Returns the details of a restaurant specified by its id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - Route path: /api/restaurants/:restaurantId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+  ```json
+  {
+    "Restaurants": [
+      {
+        "id": 1,
+        "owner_id": 1,
+        "address": "123 Burger Lane",
+        "city": "New York",
+        "state": "NY",
+        "country": "USA",
+        "phoneNumber": "212-555-6789",
+        "email": "contact@burgerhaven.com",
+        "website": "https://www.burgerhaven.com",
+        "name": "Burger Haven",
+        "cuisine": "Burger",
+        "description": "Juicy gourmet burgers and hand-cut fries.",
+        "pricePoint": 2,
+        "created_at": "2024-12-16T10:00:00Z",
+        "updated_at": "2024-12-16T10:00:00Z",
+        "avgRating": 4.5,
+        "numReviews": 120
+      },
+      {
+        "id": 2,
+        "owner_id": 2,
+        "address": "456 Rue de Paris",
+        "city": "San Francisco",
+        "state": "CA",
+        "country": "USA",
+        "phoneNumber": "415-555-1234",
+        "email": "bonjour@chezparis.com",
+        "website": "https://www.chezparis.com",
+        "name": "Chez Paris",
+        "cuisine": "French",
+        "description": "Classic French dishes with a modern twist.",
+        "pricePoint": 4,
+        "created_at": "2024-12-16T10:00:00Z",
+        "updated_at": "2024-12-16T10:00:00Z",
+        "avgRating": 4.7,
+        "numReviews": 85
+      },
+      {
+        "id": 3,
+        "owner_id": 3,
+        "address": "789 Pasta Place",
+        "city": "Chicago",
+        "state": "IL",
+        "country": "USA",
+        "phoneNumber": "312-555-2468",
+        "email": "info@trattoriaitaliana.com",
+        "website": "https://www.trattoriaitaliana.com",
+        "name": "Trattoria Italiana",
+        "cuisine": "Italian",
+        "description": "Authentic Italian pasta and wood-fired pizzas.",
+        "pricePoint": 3,
+        "created_at": "2024-12-16T10:00:00Z",
+        "updated_at": "2024-12-16T10:00:00Z",
+        "avgRating": 4.8,
+        "numReviews": 95
+      },
+      {
+        "id": 4,
+        "owner_id": 4,
+        "address": "789 Sushi Street",
+        "city": "Los Angeles",
+        "state": "CA",
+        "country": "USA",
+        "phoneNumber": "213-555-9876",
+        "email": "hello@sushistation.com",
+        "website": "https://www.sushistation.com",
+        "name": "Sushi Station",
+        "cuisine": "Japanese",
+        "description": "Fresh sushi and sashimi served daily.",
+        "pricePoint": 3,
+        "created_at": "2024-12-16T10:00:00Z",
+        "updated_at": "2024-12-16T10:00:00Z",
+        "avgRating": 4.6,
+        "numReviews": 100
+      }
+    ]
+  }
+
+
+  ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+### Create a Restaurant
+
+Creates and returns a new restaurant.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - Route path: /api/restaurants
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "address": "101 Vegan Way",
+      "city": "Portland",
+      "state": "OR",
+      "country": "USA",
+      "phoneNumber": "503-555-3456",
+      "email": "info@veganvibes.com",
+      "website": "https://www.veganvibes.com",
+      "name": "Vegan Vibes",
+      "cuisine": "Vegan",
+      "description": "Plant-based cuisine that delights the senses.",
+      "pricePoint": 3,
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 5,
+      "owner_id": 5,
+      "address": "101 Vegan Way",
+      "city": "Portland",
+      "state": "OR",
+      "country": "USA",
+      "phoneNumber": "503-555-3456",
+      "email": "info@veganvibes.com",
+      "website": "https://www.veganvibes.com",
+      "name": "Vegan Vibes",
+      "cuisine": "Vegan",
+      "description": "Plant-based cuisine that delights the senses.",
+      "pricePoint": 3,
+      "created_at": "2024-12-16T10:00:00Z",
+      "updated_at": "2024-12-16T10:00:00Z"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "name": "Name must be less than 50 characters",
+        "cuisine": "Cuisine must be selected from list",
+        "description": "Description is required",
+        "pricePoint": "Must be a number between 1 and 5",
+      }
+    }
+    ```
+
+### Add an Image to a Restaurant based on the Restaurant's id
+
+Create and return a new image for a restaurant specified by id.
+
+- Require Authentication: true
+- Require proper authorization: Restaurant must belong to the current user
+- Request
+
+  - Method: POST
+  - Route path: /api/restaurants/:restaurantId/images
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url",
+      "preview": true
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+### Edit a Restaurant
+
+Updates and returns an existing restaurant.
+
+- Require Authentication: true
+- Require proper authorization: Restaurant must belong to the current user
+- Request
+
+  - Method: PUT
+  - Route path: /api/restaurants/:restaurantId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+      ```json
+    {
+      "address": "101 Vegan Way",
+      "city": "Portland",
+      "state": "OR",
+      "country": "USA",
+      "phoneNumber": "503-555-3456",
+      "email": "info@veganvibes.com",
+      "website": "https://www.veganvibes.com",
+      "name": "Vegan Vibes",
+      "cuisine": "Vegan",
+      "description": "Plant-based cuisine that delights the senses.",
+      "pricePoint": 2,
+    }
+
+
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 5,
+      "ownerId": 1,
+      "address": "101 Vegan Way",
+      "city": "Portland",
+      "state": "OR",
+      "country": "USA",
+      "phoneNumber": "503-555-3456",
+      "email": "info@veganvibes.com",
+      "website": "https://www.veganvibes.com",
+      "name": "Vegan Vibes",
+      "cuisine": "Vegan",
+      "description": "Plant-based cuisine that delights the senses.",
+      "pricePoint": 2,
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-20 10:06:40"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "address": "Street address is required",
+        "city": "City is required",
+        "state": "State is required",
+        "country": "Country is required",
+        "phoneNumber": "503-555-3456",
+        "email": "info@veganvibes.com",
+        "website": "https://www.veganvibes.com",
+        "name": "Country is required",
+        "cuisine": "Vegan",
+        "description": "Description must be at least than 30 characters",
+        "pricePoint": "pricePoint should be a number between 1 and 5",
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+### Delete a Restaurant
+
+Deletes an existing restaurant.
+
+- Require Authentication: true
+- Require proper authorization: Restaurant must belong to the current user
+- Request
+
+  - Method: DELETE
+  - Route path: /api/restaurants/:restaurantId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+## REVIEWS
+
+### Get all Reviews of the Current User
+
+Returns all the reviews written by the current user.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - Route path: /api/reviews/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "restaurantId": 1,
+          "review": "This was an awesome restaurant!",
+          "stars": 5,
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "River",
+            "lastName": "Tam"
+          },
+          "Restaurant": {
+            "id": 1,
+            "ownerId": 1,
+            {
+              "id": 1,
+              "owner_id": 1,
+              "address": "123 Burger Lane",
+              "city": "New York",
+              "state": "NY",
+              "country": "USA",
+              "name": "Burger Haven",
+              "cuisine": "Burger",
+              "pricePoint": 2,
+            },
+          "ReviewImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+
+### Get all Reviews by a Restaurant's id
+
+Returns all the reviews that belong to a restaurant specified by id.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - Route path: /api/restaurants/:restaurantId/reviews
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Reviews": [
+        {
+          "id": 1,
+          "userId": 1,
+          "restaurantId": 1,
+          "review": "This was an awesome restaurant!",
+          "stars": 5,
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
+          "User": {
+            "id": 1,
+            "firstName": "River",
+            "lastName": "Tam"
+          },
+          "ReviewImages": [
+            {
+              "id": 1,
+              "url": "image url"
+            }
+          ]
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+### Create a Review for a Restaurant based on the Restaurant's id
+
+Create and return a new review for a restaurant specified by id.
+
+- Require Authentication: true
+- Request
+
+  - Method: POST
+  - Route path: /api/restaurants/:restaurantId/reviews
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "review": "This was an awesome restaurant!",
+      "stars": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "restaurantId": 1,
+      "review": "This was an awesome restaurant!",
+      "stars": 5,
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-19 20:39:36"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+- Error response: Review from the current user already exists for the Restaurant
+
+  - Status Code: 500
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User already has a review for this restaurant"
+    }
+    ```
+
+### Add an Image to a Review based on the Review's id
+
+Create and return a new image for a review specified by id.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: POST
+  - Route path: /api/reviews/:reviewId/images
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "url": "image url"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "url": "image url"
+    }
+    ```
+
+- Error response: Couldn't find a Review with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found"
+    }
+    ```
+
+- Error response: Cannot add any more images because there is a maximum of 10
+  images per resource
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Maximum number of images for this resource was reached"
+    }
+    ```
+
+### Edit a Review
+
+Update and return an existing review.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: PUT
+  - Route path: /api/reviews/:reviewId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "review": "This was an awesome restaurant!",
+      "stars": 5
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "restaurantId": 1,
+      "review": "This was an awesome restaurant!",
+      "stars": 5,
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-20 10:06:40"
+    }
+    ```
+
+- Error Response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "review": "Review text is required",
+        "stars": "Stars must be an integer from 1 to 5"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Review with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found"
+    }
+    ```
+
+### Delete a Review
+
+Delete an existing review.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: DELETE
+  - Route path: /api/reviews/:reviewId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Review with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review couldn't be found"
+    }
+    ```
+
+## RESERVATIONS
+
+### Get all of the Current User's Bookings
+
+Return all the reservations that the current user has made.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - Route path: /api/reservations/current
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "id": 1,
+          "restaurantId": 1,
+          "Restaurant": {
+            "id": 1,
+            "ownerId": 1,
+            "address": "123 Burger Lane",
+            "city": "New York",
+            "state": "NY",
+            "country": "USA",
+            "phoneNumber": "212-555-6789",
+            "email": "contact@burgerhaven.com",
+            "website": "https://www.burgerhaven.com",
+            "name": "Burger Haven",
+            "pricePoint": 2,
+          },
+          "userId": 2,
+          "startDate": "2024-11-19",
+          "endDate": "2024-11-20",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+### Get all Bookings for a Restaurant based on the Restaurant's id
+
+Return all the reservations for a restaurant specified by id.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - Route path: /api/restaurants/:restaurantId/reservations
+  - Body: none
+
+- Successful Response: If you ARE NOT the owner of the restaurant.
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "restaurantId": 1,
+          "startDate": "2024-11-19",
+          "endDate": "2024-11-20"
+        }
+      ]
+    }
+    ```
+
+- Successful Response: If you ARE the owner of the restaurant.
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Bookings": [
+        {
+          "User": {
+            "id": 2,
+            "firstName": "River",
+            "lastName": "Tam"
+          },
+          "id": 1,
+          "restaurantId": 1,
+          "userId": 2,
+          "startDate": "2024-11-19",
+          "endDate": "2024-11-20",
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+### Create a Reservation from a Restaurant based on the Restaurant's id
+
+Create and return a new reservation from a restaurant specified by id.
+
+- Require Authentication: true
+- Require proper authorization: Restaurant must NOT belong to the current user
+- Request
+
+  - Method: POST
+  - Route path: /api/restaurants/:restaurantId/reservations
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "userId": 2,
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20",
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-19 20:39:36"
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "startDate": "startDate cannot be in the past",
+        "endDate": "endDate cannot be on or before startDate"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant couldn't be found"
+    }
+    ```
+
+- Error response: Reservation conflict
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Sorry, this restaurant is already booked for the specified dates",
+      "errors": {
+        "startDate": "Start date conflicts with an existing reservation",
+        "endDate": "End date conflicts with an existing reservation"
+      }
+    }
+    ```
+
+### Edit a Reservation
+
+Update and return an existing reservation.
+
+- Require Authentication: true
+- Require proper authorization: Reservation must belong to the current user
+- Request
+
+  - Method: PUT
+  - Route path: /api/reservations/:reservationId
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "restaurantId": 1,
+      "userId": 2,
+      "startDate": "2024-11-19",
+      "endDate": "2024-11-20",
+      "createdAt": "2024-11-19 20:39:36",
+      "updatedAt": "2024-11-20 10:06:40"
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "startDate": "startDate cannot be in the past",
+        "endDate": "endDate cannot be on or before startDate"
+      }
+    }
+    ```
+
+- Error response: Couldn't find a Reservation with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Reservation couldn't be found"
+    }
+    ```
+
+- Error response: Can't edit a reservation that's past the end date
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Past reservations can't be modified"
+    }
+    ```
+
+- Error response: Reservation conflict
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Sorry, this restaurant is already booked for the specified dates",
+      "errors": {
+        "startDate": "Start date conflicts with an existing reservation",
+        "endDate": "End date conflicts with an existing reservation"
+      }
+    }
+    ```
+
+### Delete a Reservation
+
+Delete an existing reservation.
+
+- Require Authentication: true
+- Require proper authorization: Reservation must belong to the current user or the
+  Restaurant must belong to the current user
+- Request
+
+  - Method: DELETE
+  - Route path: /api/reservations/:reservationId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Reservation with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Reservation couldn't be found"
+    }
+    ```
+
+- Error response: Bookings that have been started can't be deleted
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bookings that have been started can't be deleted"
+    }
+    ```
+
+## IMAGES
+
+### Delete a Restaurant Image
+
+Delete an existing image for a Restaurant.
+
+- Require Authentication: true
+- Require proper authorization: Restaurant must belong to the current user
+- Request
+
+  - Method: DELETE
+  - Route path: /api/restaurant-images/:imageId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Restaurant Image with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Restaurant Image couldn't be found"
+    }
+    ```
+
+### Delete a Review Image
+
+Delete an existing image for a Review.
+
+- Require Authentication: true
+- Require proper authorization: Review must belong to the current user
+- Request
+
+  - Method: DELETE
+  - Route path: /api/review-images/:imageId
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Successfully deleted"
+    }
+    ```
+
+- Error response: Couldn't find a Review Image with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Review Image couldn't be found"
+    }
+    ```
+
+## Add Query Filters to Get All Restaurants
+
+Return restaurants filtered by query parameters.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - Route path: /api/restaurants
+  - Query Parameters
+    - page: integer, minimum: 1, default: 1
+    - size: integer, minimum: 1, maximum: 20, default: 20
+    - minLng: decimal, optional
+    - maxLng: decimal, optional
+    - minPrice: decimal, optional, minimum: 0
+    - maxPrice: decimal, optional, minimum: 0
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Restaurants": [
+        {
+          "id": 1,
+          "ownerId": 1,
+          "address": "123 Disney Lane",
+          "city": "San Francisco",
+          "state": "California",
+          "country": "United States of America",
+          "name": "App Academy",
+          "description": "Place where web developers are created",
+          "priceRange": 123,
+          "createdAt": "2024-11-19 20:39:36",
+          "updatedAt": "2024-11-19 20:39:36",
+          "avgRating": 4.5,
+          "previewImage": "image url"
+        }
+      ],
+      "page": 2,
+      "size": 20
+    }
+    ```
+
+- Error Response: Query parameter validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "page": "Page must be greater than or equal to 1",
+        "size": "Size must be between 1 and 20",
+        "minPrice": "Minimum price must be greater than or equal to 0",
+        "maxPrice": "Maximum price must be greater than or equal to 0"
+      }
+    }
+    ```
+
+# MOD-5-PROJECT
+
+Welcome to the Eaterverse wiki!
+
+# API Documentation
+
+## Database Schema Design
+
+TODO: Add DB image
+
+## USER AUTHENTICATION/AUTHORIZATION
+
+### All endpoints that require authentication
+
+All endpoints that require a current user to be logged in.
+
+- Request: endpoints that require authentication
+- Error Response: Require authentication
+
+  - Status Code: 401
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Authentication required"
+    }
+    ```
+
+### All endpoints that require proper authorization
+
+All endpoints that require authentication and the current user does not have the
+correct role(s) or permission(s).
+
+- Request: endpoints that require proper authorization
+- Error Response: Require proper authorization
+
+  - Status Code: 403
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Forbidden"
+    }
+    ```
+
+### Get the Current User
+
+Returns the information about the current user that is logged in.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - Route path: /api/session
+  - Body: none
+
+- Successful Response when there is a logged in user
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "River",
+        "lastName": "Tam",
+        "email": "River.Tam@firefly.com",
+        "username": "RiverTam"
+      }
+    }
+    ```
+
+- Successful Response when there is no logged in user
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "user": null
+    }
+    ```
+
+### Log In a User
+
+Logs in a current user with valid credentials and returns the current user's
+information.
+
+- Require Authentication: false
+- Request
+
+  - Method: POST
+  - Route path: /api/session
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "credential": "River.Tam@firefly.com",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "River",
+        "lastName": "Tam",
+        "email": "River.Tam@firefly.com",
+        "username": "RiverTam"
+      }
+    }
+    ```
+
+- Error Response: Invalid credentials
+
+  - Status Code: 401
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Invalid credentials"
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "credential": "Email or username is required",
+        "password": "Password is required"
+      }
+    }
+    ```
+
+### Sign Up a User
+
+Creates a new user, logs them in as the current user, and returns the current
+user's information.
+
+- Require Authentication: false
+- Request
+
+  - Method: POST
+  - Route path: /api/users
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "firstName": "River",
+      "lastName": "Tam",
+      "email": "River.Tam@firefly.com",
+      "username": "RiverTam",
+      "password": "secret password"
+    }
+    ```
+
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "user": {
+        "id": 1,
+        "firstName": "River",
+        "lastName": "Tam",
+        "email": "River.Tam@firefly.com",
+        "username": "RiverTam"
+      }
+    }
+    ```
+
+- Error response: User already exists with the specified email or username
+
+  - Status Code: 500
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User already exists",
+      "errors": {
+        "email": "User with that email already exists",
+        "username": "User with that username already exists"
+      }
+    }
+    ```
+
+- Error response: Body validation errors
+
+  - Status Code: 400
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+      "errors": {
+        "email": "Invalid email",
+        "username": "Username is required",
+        "firstName": "First Name is required",
+        "lastName": "Last Name is required"
+      }
+    }
+    ```
+
+## RESTAURANTS
+
 ### Get all Spots
 
 Returns all the restaurants.
@@ -1111,7 +2660,7 @@ Return all the reservations for a restaurant specified by id.
     }
     ```
 
-### Create a Booking from a Spot based on the Spot's id
+### Create a Reservation from a Spot based on the Spot's id
 
 Create and return a new reservation from a restaurant specified by id.
 
@@ -1181,7 +2730,7 @@ Create and return a new reservation from a restaurant specified by id.
     }
     ```
 
-- Error response: Booking conflict
+- Error response: Reservation conflict
 
   - Status Code: 403
   - Headers:
@@ -1198,12 +2747,12 @@ Create and return a new reservation from a restaurant specified by id.
     }
     ```
 
-### Edit a Booking
+### Edit a Reservation
 
 Update and return an existing reservation.
 
 - Require Authentication: true
-- Require proper authorization: Booking must belong to the current user
+- Require proper authorization: Reservation must belong to the current user
 - Request
 
   - Method: PUT
@@ -1255,7 +2804,7 @@ Update and return an existing reservation.
     }
     ```
 
-- Error response: Couldn't find a Booking with the specified id
+- Error response: Couldn't find a Reservation with the specified id
 
   - Status Code: 404
   - Headers:
@@ -1264,7 +2813,7 @@ Update and return an existing reservation.
 
     ```json
     {
-      "message": "Booking couldn't be found"
+      "message": "Reservation couldn't be found"
     }
     ```
 
@@ -1281,7 +2830,7 @@ Update and return an existing reservation.
     }
     ```
 
-- Error response: Booking conflict
+- Error response: Reservation conflict
 
   - Status Code: 403
   - Headers:
@@ -1298,12 +2847,12 @@ Update and return an existing reservation.
     }
     ```
 
-### Delete a Booking
+### Delete a Reservation
 
 Delete an existing reservation.
 
 - Require Authentication: true
-- Require proper authorization: Booking must belong to the current user or the
+- Require proper authorization: Reservation must belong to the current user or the
   Spot must belong to the current user
 - Request
 
@@ -1324,7 +2873,7 @@ Delete an existing reservation.
     }
     ```
 
-- Error response: Couldn't find a Booking with the specified id
+- Error response: Couldn't find a Reservation with the specified id
 
   - Status Code: 404
   - Headers:
@@ -1333,7 +2882,7 @@ Delete an existing reservation.
 
     ```json
     {
-      "message": "Booking couldn't be found"
+      "message": "Reservation couldn't be found"
     }
     ```
 
@@ -1495,6 +3044,4 @@ Return restaurants filtered by query parameters.
       }
     }
     ```
-# MOD-5-PROJECT
-
 
