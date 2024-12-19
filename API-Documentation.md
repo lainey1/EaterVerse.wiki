@@ -178,7 +178,7 @@ user's information.
       "last_name": "Tam",
       "email": "River.Tam@firefly.com",
       "username": "RiverTam",
-      "password": "secret password"
+      "password": "miranda"
     }
     ```
 
