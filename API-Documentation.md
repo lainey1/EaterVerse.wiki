@@ -4,7 +4,8 @@ Welcome to the Eaterverse wiki!
 
 ## Database Schema Design
 
-![Database Schema](https://github.com/lainey1/eater_verse/blob/main/app/static/images/eater_verse.v2.png?raw=true)
+![eaterverse_diagram](https://github.com/user-attachments/assets/8bbc6db9-5f24-40c3-b7f0-33633a4a34b2)
+
 
 ## USER AUTHENTICATION/AUTHORIZATION
 
